@@ -1,7 +1,10 @@
 // The engine (from Skolappar's "grund" starter, extended for three games with pictures and recorded
 // lines): rounds, a gentle hint and a second try, Kotten showing the answer after two tries, rising
 // difficulty, sound, speech, reward and progress kept on the device. The content is in tasks.js.
-import { APP, ACTIVITIES } from './tasks.js';
+import { APP, ACTIVITIES, WORDS } from './tasks.js';
+
+// fetch every picture once at the start, so no card is empty while its picture loads
+Object.values(WORDS).forEach((w) => { const im = new Image(); im.src = w.pic; });
 
 const $ = (id) => document.getElementById(id);
 const screens = ['start', 'task', 'done'];
